@@ -13,12 +13,11 @@ const app = express();
 const port = process.env.PORT;
 
 app.use(express.json());
-app.use(errorHandler);
 app.use(cors())
 app.use(express.static(path.join(__dirname, 'public')));
 
 app.use("/tasks", router);
-
+app.use(errorHandler);
 app.listen(port, ()=>{
     console.log(`app listening port ${port}`)
 })
